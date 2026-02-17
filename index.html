@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA APOD Prototype</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Astronomy Picture of the Day</h1>
+        <nav class="search-bar">
+            <input type="date" id="date-input">
+            <button id="btn-search">Search</button>
+        </nav>
+    </header>
+
+    <main class="main-layout">
+        <section class="content-view">
+            <div id="image-display">
+                <p class="placeholder-text">Select a date to view the image...</p>
+            </div>
+            <div class="details">
+                <h2 id="title">Image Title</h2>
+                <p id="description">Explanation will appear here.</p>
+                <button id="btn-save">Save to Favorites</button>
+            </div>
+        </section>
+
+        <aside class="favorites-panel">
+            <h3>Favorite Searches</h3>
+            <ul id="favorites-list">
+                </ul>
+        </aside>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

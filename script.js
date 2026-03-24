@@ -5,19 +5,19 @@ const dateInput = document.getElementById('date-input');
 const imageDisplay = document.getElementById('image-display');
 const favoritesList = document.getElementById('favorites-list');
 
-// Load today's image on start
-window.onload = () => {
-    const today = new Date().toISOString().split('T')[0];
-    fetchData(today);
+// Initial Load
+window.addEventListener('DOMContentLoaded', () => {
     updateFavoritesUI();
-};
+});
 
 btnSearch.addEventListener('click', () => {
     if (dateInput.value) fetchData(dateInput.value);
 });
 
 btnSave.addEventListener('click', () => {
-    const date = dateInput.value || new Date().toISOString().split('T')[0];
+    const date = dateInput.value;
+    if (!date) return;
+    
     let favs = JSON.parse(localStorage.getItem('nasaFavs')) || [];
     if (!favs.includes(date)) {
         favs.push(date);
@@ -28,20 +28,37 @@ btnSave.addEventListener('click', () => {
 
 async function fetchData(date) {
     try {
-        const res = await fetch(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}&date=${date}`);
-        const data = await res.json();
-        imageDisplay.innerHTML = `<img src="${data.url}" style="max-width:100%; border-radius:8px;">`;
+        const response = await fetch(`https://api.nasa.gov/planetary/apod?api_key=${apiKey}&date=${date}`);
+        const data = await response.json();
+        
+        // Fix: Check media type to handle videos (like the Comet ATLAS one)
+        if (data.media_type === 'video') {
+            imageDisplay.innerHTML = `
+                <iframe src="${data.url}" 
+                        frameborder="0" 
+                        allowfullscreen 
+                        style="width:100%; height:400px; border-radius:8px;">
+                </iframe>`;
+        } else {
+            imageDisplay.innerHTML = `<img src="${data.url}" alt="${data.title}" style="width:100%; border-radius:8px;">`;
+        }
+
         document.getElementById('title').textContent = data.title;
         document.getElementById('description').textContent = data.explanation;
-    } catch (err) {
-        console.error("Fetch error", err);
+    } catch (error) {
+        console.error("Error fetching data:", error);
     }
 }
 
 function updateFavoritesUI() {
-    let favs = JSON.parse(localStorage.getItem('nasaFavs')) || [];
-    favoritesList.innerHTML = favs.map(d => `<li style="cursor:pointer; padding:5px; border-bottom:1px solid #ccc">${d}</li>`).join('');
-    Array.from(favoritesList.children).forEach((li, i) => {
-        li.onclick = () => fetchData(favs[i]);
+    const favs = JSON.parse(localStorage.getItem('nasaFavs')) || [];
+    favoritesList.innerHTML = favs.map(d => `<li class="fav-item" data-date="${d}">${d}</li>`).join('');
+
+    document.querySelectorAll('.fav-item').forEach(item => {
+        item.addEventListener('click', () => {
+            const selectedDate = item.getAttribute('data-date');
+            dateInput.value = selectedDate;
+            fetchData(selectedDate);
+        });
     });
 }

@@ -1,79 +1,18 @@
-/* General Setup */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f4f7f6; color: #333; }
 
-body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #f4f4f9;
-    color: #333;
-    line-height: 1.6;
-}
+header { background: #fff; padding: 1rem; text-align: center; border-bottom: 2px solid #ddd; }
+.search-bar { margin-top: 10px; }
 
-header {
-    background: #ffffff;
-    padding: 2rem;
-    text-align: center;
-    border-bottom: 2px solid #eaeaea;
-}
+.main-layout { display: flex; gap: 20px; max-width: 1200px; margin: 20px auto; padding: 0 20px; }
 
-/* Spacing and Hierarchy */
-.main-layout {
-    display: flex;
-    max-width: 1200px;
-    margin: 20px auto;
-    gap: 30px;
-    padding: 0 20px;
-}
+.content-view { flex: 3; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+#image-display img { width: 100%; border-radius: 8px; margin-bottom: 15px; }
 
-.content-view {
-    flex: 3;
-    background: white;
-    padding: 25px;
-    border-radius: 8px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-}
+.favorites-panel { flex: 1; background: #eef2f3; padding: 20px; border-radius: 8px; height: fit-content; }
+.fav-item { list-style: none; padding: 10px; border-bottom: 1px solid #ccc; cursor: pointer; }
+.fav-item:hover { background: #d1d8e0; }
 
-.favorites-panel {
-    flex: 1;
-    background: #e9ecef;
-    padding: 20px;
-    border-radius: 8px;
-    height: fit-content;
-}
-
-/* Interaction States (Buttons) */
-button {
-    padding: 10px 20px;
-    background-color: #555;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.1s;
-}
-
-button:hover {
-    background-color: #333;
-    transform: translateY(-2px);
-}
-
-/* Placeholder box */
-#image-display {
-    width: 100%;
-    min-height: 400px;
-    background: #ddd;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 20px;
-}
-
-/* Responsiveness */
 @media (max-width: 768px) {
-    .main-layout {
-        flex-direction: column;
-    }
+    .main-layout { flex-direction: column; }
 }

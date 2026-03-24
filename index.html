@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NASA APOD Prototype</title>
+    <title>NASA APOD Explorer</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
-        <h1>Astronomy Picture of the Day</h1>
-        <nav class="search-bar">
+        <h1>NASA Astronomy Explorer</h1>
+        <div class="search-bar">
             <input type="date" id="date-input">
             <button id="btn-search">Search</button>
-        </nav>
+        </div>
     </header>
 
     <main class="main-layout">
         <section class="content-view">
             <div id="image-display">
-                <p class="placeholder-text">Select a date to view the image...</p>
+                <p>Select a date to begin.</p>
             </div>
             <div class="details">
                 <h2 id="title">Image Title</h2>
@@ -28,11 +28,11 @@
         </section>
 
         <aside class="favorites-panel">
-            <h3>Favorite Searches</h3>
-            <ul id="favorites-list">
-                </ul>
+            <h3>Favorites</h3>
+            <ul id="favorites-list"></ul>
         </aside>
     </main>
+
     <script src="script.js"></script>
 </body>
 </html>
